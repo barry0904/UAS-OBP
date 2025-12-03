@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Struk Transaksi</title>
+</head>
+<body>
+
+<h1>STRUK TRANSAKSI</h1>
+
+<p><b>ID Transaksi:</b> <span th:text="${struk.id}"></span></p>
+
+<table border="1" cellpadding="10">
+    <thead>
+    <tr>
+        <th>Produk</th>
+        <th>Jumlah</th>
+        <th>Harga</th>
+        <th>Subtotal</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="item : ${struk.daftarBelanja}">
+        <td th:text="${item.produk.nama}"></td>
+        <td th:text="${item.jumlah}"></td>
+        <td th:text="${item.produk.harga}"></td>
+        <td th:text="${item.jumlah * item.produk.harga}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<p><b>Subtotal:</b> <span th:text="${struk.hitungSubtotal()}"></span></p>
+<p><b>Diskon:</b> <span th:text="${struk.hitungDiskon(struk.hitungSubtotal())}"></span></p>
+<p><b>Pajak:</b> <span th:text="${struk.hitungPajak(struk.hitungSubtotal() - struk.hitungDiskon(struk.hitungSubtotal()))}"></span></p>
+<p><b>Total Bayar:</b> <span th:text="${struk.hitungTotal()}"></span></p>
+
+<br>
+<a href="/transaksi">Kembali ke Transaksi</a>
+
+</body>
+</html>

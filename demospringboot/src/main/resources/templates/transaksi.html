@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Transaksi Kasir</title>
+
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+    <link rel="stylesheet" th:href="@{/css/table.css}">
+</head>
+
+<body>
+
+<header style="text-align:center; padding:15px; background:#207cca; color:white;">
+    <h1>💰 Sistem Kasir - Transaksi</h1>
+    <p th:if="${kasir != null}" 
+       th:text="'Login sebagai: ' + ${kasir.username}">
+    </p>
+
+    <a th:href="@{/logout}"
+       style="background:red; padding:8px 15px; border-radius:8px; color:white; text-decoration:none; font-weight:bold;">
+        Logout
+    </a>
+</header>
+
+<div style="width:90%; margin:auto; margin-top:30px;">
+
+    <div id="feedback-form" style="margin-bottom:40px;">
+        <h2>Tambah Item Belanja</h2>
+
+        <form th:action="@{/transaksi/add}" method="post">
+
+            <label>Produk</label>
+            <select name="produkId" required>
+                <option value="">-- Pilih Produk --</option>
+                <option th:each="p : ${produkList}"
+                        th:value="${p.id}"
+                        th:text="${p.nama} + ' - Rp ' + ${p.harga}">
+                </option>
+            </select>
+
+            <label>Jumlah</label>
+            <input type="number" name="jumlah" required min="1" placeholder="Qty">
+
+            <button type="submit">Tambah</button>
+        </form>
+    </div>
+
+    <h2 style="text-align:center;">🛒 Daftar Belanja</h2>
+
+    <table class="styled-table" style="margin:auto;">
+        <thead>
+            <tr>
+                <th>Produk</th>
+                <th>Harga</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="t : ${listTransaksi}">
+                <td th:text="${t.daftarBelanja[0].produk.nama}"></td>
+                <td th:text="'Rp ' + ${t.daftarBelanja[0].produk.harga}"></td>
+                <td th:text="${t.daftarBelanja[0].jumlah}"></td>
+                <td th:text="'Rp ' + ${t.daftarBelanja[0].total}"></td>
+                <td>
+                <form th:action="@{/transaksi/kurangi}" method="post" style="display:inline;">
+                <input type="hidden" name="produkId" th:value="${t.daftarBelanja[0].produk.id}">
+                <button type="submit">-</button>
+                </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="
+         background:#f1f1f1; 
+         padding:20px; 
+         margin-top:30px; 
+         border-radius:15px;
+         width:400px;
+         margin-left:auto; 
+         margin-right:auto;
+         text-align:center;">
+
+        <h3>Ringkasan Pembayaran</h3>
+
+        <p>Subtotal: <b th:text="'Rp ' + ${subtotal}"></b></p>
+        <p>Diskon: <b th:text="'Rp ' + ${diskon}"></b></p>
+        <p>Pajak: <b th:text="'Rp ' + ${pajak}"></b></p>
+
+        <h2>Total: <b th:text="'Rp ' + ${total}"></b></h2>
+
+        <a th:href="@{'/transaksi/selesai/' + ${lastTransaksiId}}"
+           style="background:green; padding:12px 20px; border-radius:10px; color:white; text-decoration:none; font-weight:bold;">
+            Cetak Struk
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

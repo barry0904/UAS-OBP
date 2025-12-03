@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #4a76a8;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+.user-info {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.logout-btn {
+    background: crimson;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    background: darkred;
+}
+
+.menu {
+    margin: 50px auto;
+    width: 50%;
+    text-align: center;
+}
+
+.menu a {
+    display: block;
+    margin: 15px;
+    padding: 15px;
+    background: #4a76a8;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.menu a:hover {
+    background: #355d84;
+}
+
+footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #666;
+}

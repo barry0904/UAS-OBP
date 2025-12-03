@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Utama</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+
+<body>
+
+<header>
+    <h1>🍽 Sistem Kasir</h1>
+    <div class="user-info">
+        <p th:text="' Selamat Datang, ' + ${kasir.username}"></p>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</header>
+
+<nav class="menu">
+    <a href="/makanan">🍱 Kelola Makanan</a>
+    <a href="/minuman">🥤 Kelola Minuman</a>
+    <a href="/transaksi">🧾 Transaksi</a>
+</nav>
+
+<footer>
+    <p>© 2025 Sistem Kasir — Spring Boot</p>
+</footer>
+
+</body>
+</html>
